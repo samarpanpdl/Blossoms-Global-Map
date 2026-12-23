@@ -1,0 +1,12 @@
+.hover-card, .detail-panel {
+  position: absolute; z-index: 2; overflow-y: auto;
+  background: var(--panel-bg, #f5efe0); color: var(--panel-text, #14231f);
+  padding: 16px; box-sizing: border-box; text-align: left;
+}
+.hover-card { width: 240px; max-height: 320px; border-radius: 10px; transform: translateY(-50%); }
+.detail-panel { top: 16px; right: 16px; bottom: 16px; width: 340px; border-radius: 14px; }
+.hover-card img, .detail-panel img { max-width: 100%; border-radius: 8px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.legend { position: absolute; left: 340px; bottom: 32px; z-index: 1; color: #f5efe0; font-size: 13px; }
+.legend ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 0; list-style: none; max-width: 420px; }
+.legend li { border-bottom: 3px solid; min-width: 18px; text-align: center; }

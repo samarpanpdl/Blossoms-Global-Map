@@ -1,0 +1,9 @@
+.hover-card, .detail-panel {
+  position: absolute; z-index: 2; overflow-y: auto;
+  background: var(--panel-bg, #f5efe0); color: var(--panel-text, #14231f);
+  padding: 16px; box-sizing: border-box; text-align: left;
+}
+.hover-card { width: 240px; max-height: 320px; border-radius: 10px; transform: translateY(-50%); }
+.detail-panel { top: 16px; right: 16px; bottom: 16px; width: 340px; border-radius: 14px; }
+.hover-card img, .detail-panel img { max-width: 100%; border-radius: 8px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
