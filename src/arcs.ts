@@ -1,5 +1,5 @@
 import { geoInterpolate } from 'd3-geo';
-import type { LngLat } from '../types';
+import type { LngLat } from './types';
 
 export function arc(a: LngLat, b: LngLat, steps = 32): LngLat[] {
   const at = geoInterpolate(a, b);
