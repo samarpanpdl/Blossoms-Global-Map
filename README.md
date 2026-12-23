@@ -1,76 +1,65 @@
-# React + TypeScript + Vite
+# Blossoms Global Map
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Blossoms Global Map is an interactive globe for discovering changemakers, artists, and the ripple of support between them. Explore profiles on a 3D map, filter by location or Sustainable Development Goal, and follow connections across communities around the world.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Interactive 3D globe built with MapLibre GL JS
+- Changemaker and artist profile pins
+- Ripple connections with optional supporter locations
+- Filters for continent, country, city, keywords, and SDGs
+- Hover cards and detail panels for map entries
+- Zustand-powered map and filter state
 
-## React Compiler
+## Technology
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- MapLibre GL JS
+- D3 Geo
+- Zustand
+- Vitest
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js 20 or newer
+- npm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Install and run
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local development URL in the terminal. The map style is loaded from OpenFreeMap and requires a network connection.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Other commands
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run lint
+npx vitest run
+npm run preview
 ```
-# Blossoms-Global-Map
+
+## Data
+
+The current application loads sample data from `src/api/mock.ts`. It contains 10 changemakers, 10 artists, and 25 ripple connections. All people, organisations, locations, and supporter points in the mock dataset are illustrative.
+
+`src/api/data.ts` provides the `loadMapData()` boundary used by the application. It can later be replaced with a live API or database implementation without changing the map components.
+
+## Project Structure
+
+```text
+src/
+  api/          Data loading and mock data
+  components/   Map UI, panels, filters, and cards
+  lib/          Shared filtering utilities
+  map/          MapLibre layers and interaction hooks
+  store/        Zustand application state
+  types.ts      Shared domain types
+```
